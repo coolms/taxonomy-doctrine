@@ -26,7 +26,7 @@ $container->prependExtensionConfig('doctrine', [
 ]);
 ```
 
-⚠️ **`is_bundle` must be false.** With it true, `dir` resolves against the
+**Warning: `is_bundle` must be false.** With it true, `dir` resolves against the
 bundle directory rather than the path you wrote, and the failure is a
 non-existent-directory error at cache build - after the autoloader has happily
 reported every class as loadable. Loading is not mapping.
@@ -41,7 +41,7 @@ from `IdentifierProviderTrait`, `LabelProviderTrait` and `TimestampableTrait`,
 whose `CoolMS\Core\Mapping` attributes `TraitMappingDriver` translates earlier in
 the driver chain.
 
-⚠️ **Do not re-declare a trait column here.** The trait is its single source of
+**Warning: do not re-declare a trait column here.** The trait is its single source of
 truth, and a second declaration makes a trait-level change a silent per-entity
 divergence. In the sibling field package that mistake dropped a column default
 and surfaced as one line of schema drift.
